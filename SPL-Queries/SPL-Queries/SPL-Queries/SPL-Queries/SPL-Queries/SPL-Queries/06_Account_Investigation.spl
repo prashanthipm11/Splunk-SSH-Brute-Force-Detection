@@ -1,0 +1,4 @@
+index=security "10.3.10.46" "djohnson"
+| eval authentication_status=if(match(lower(_raw),"accepted password"),"Successful","Failed")
+| stats count by authentication_status host
+| sort authentication_status
