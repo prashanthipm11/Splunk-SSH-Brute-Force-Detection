@@ -1,0 +1,8 @@
+index=security "Failed password"
+| rex "Failed password for (invalid user )?(?<username>\S+) from (?<source_ip>\S+)"
+| bin _time span=5m
+| stats count as failed_attempts
+        dc(username) as unique_usernames
+        by _time source_ip
+| where failed_attempts >= 20 AND unique_usernames >= 5
+| sort -failed_attempts
