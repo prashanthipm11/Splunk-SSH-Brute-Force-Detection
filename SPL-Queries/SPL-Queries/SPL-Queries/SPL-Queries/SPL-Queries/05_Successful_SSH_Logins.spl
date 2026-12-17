@@ -1,0 +1,5 @@
+index=security "Accepted"
+| rex "Accepted password for (?<username>\S+) from (?<source_ip>\S+)"
+| stats count as successful_logins
+        by username source_ip
+| sort -successful_logins
